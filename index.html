@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="Logo.jpg" type="image/x-icon">
+    <title>Aromatic Tales</title>
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --hijau-daun: #2d6a4f;
+            --hijau-muda: #52b788;
+            --hijau-pucuk: #d8f3dc;
+            --gelap: #1b4332;
+            --putih: #ffffff;
+            --abu-abu: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--abu-abu);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: var(--hijau-daun);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav .logo-text {
+            color: var(--putih);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--hijau-pucuk);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--putih);
+        }
+
+/* KODE BARU (Sudah diperbaiki) */
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--putih);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    
+    /* TAMBAHKAN BARIS DI BAWAH INI */
+    min-height: 60vh; 
+}
+
+
+        /* Sembunyikan halaman secara default */
+        .page {
+            display: none;
+        }
+
+        /* Tampilkan halaman aktif */
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Global Typography */
+        h1 {
+            color: var(--gelap);
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--hijau-muda);
+            padding-bottom: 0.5rem;
+        }
+
+        h2 {
+            color: var(--hijau-daun);
+            margin: 1.5rem 0 0.5rem 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Flexbox Layout untuk Konten Media */
+        .media-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .media-section {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+        }
+
+        .media-box {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Placeholder untuk Gambar/Media */
+        .placeholder-image {
+            width: 100%;
+            max-width: 350px;
+            height: 350px;
+            background-color: var(--hijau-pucuk);
+            border: 3px dashed var(--hijau-daun);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gelap);
+            font-weight: bold;
+            margin: 0 auto 1rem auto;
+        }
+
+        .desc-box {
+            flex: 1;
+            background: var(--abu-abu);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--hijau-daun);
+        }
+
+        /* Detail Produk khusus */
+        .badge-harga {
+            display: inline-block;
+            background-color: var(--hijau-muda);
+            color: var(--putih);
+            padding: 0.5rem 1rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--gelap);
+            color: var(--putih);
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-text">Aromatic Tales</div>
+        <ul>
+            <li><a onclick="switchPage('home')" id="nav-home" class="active">Home</a></li>
+            <li><a onclick="switchPage('logo')" id="nav-logo">Logo</a></li>
+            <li><a onclick="switchPage('poster')" id="nav-poster">Poster</a></li>
+            <li><a onclick="switchPage('produk')" id="nav-produk">Produk</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section id="home" class="page active">
+            <center><h1>Aromatic Tales</h1></center>
+            <center><p>Produk Ramah Lingkungan dari Alam untuk Kehidupan yang Lebih Sehat</p></center>
+        </section>
+
+        <section id="logo" class="page">
+            <h1>Logo & Maknanya</h1>
+            <div class="media-section">
+                <div class="media-box">
+                    <img src="logo.jpg" alt="Logo" height="300" width="auto">
+                </div>
+                <div class="desc-box">
+                    <h2>Makna Logo</h2>
+                    <p>Logo <strong><b>Aromatic Tales</b></strong> melambangkan produk lilin aromaterapi berbahan alami yang menghadirkan ketenangan, kenyamanan, dan kehangatan melalui perpaduan aroma alami, sekaligus mencerminkan kepedulian terhadap keindahan dan lingkungan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="poster" class="page">
+            <h1>Poster Produk</h1>
+            <div class="media-section">
+                <div class="media-box">
+                    <img src="poster.jpg" alt="Logo" height="300" width="auto">
+                </div>
+                <div class="desc-box">
+                    <h2>Maknar</h2>
+                    <p>Poster <strong><b>Aromatic Tales</b></strong> bermakna sebagai media promosi produk aromaterapi berbahan alami yang menghadirkan ketenangan, kenyamanan, dan kehangatan. Melalui desain bernuansa alam dan warna lembut, poster ini ingin menunjukkan bahwa setiap aroma dapat menciptakan suasana yang menenangkan serta memberikan pengalaman yang berkesan bagi penggunanya.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="produk" class="page">
+            <h1>Produk Aromatic Tales</h1>
+            
+            <div class="media-section">
+                <div class="media-box">
+                    <div class="placeholder-image">Tempat Foto Produk<br>(Ganti di Kode HTML)</div>
+                    
+                    <h2>Harga Produk</h2>
+                    <div class="badge-harga">Rp 15.000</div>
+                </div>
+                
+                <div class="desc-box">
+                    <h2>Sejarah Produk</h2>
+                    <p>Gedek atau sedotan plastik konvensional membutuhkan waktu hingga 500 tahun untuk terurai dan sering kali berakhir mencemari lautan serta melukai biota laut. Terinspirasi dari permasalahan besar tersebut, kelompok kami menciptakan <strong>Eco-Straw</strong>.</p>
+                    <p>Eco-Straw terbuat dari bambu lokal pilihan yang dipotong dan dihaluskan secara manual tanpa bahan kimia berbahaya. Penggunaan bambu didasari atas sifat tanaman bambu yang tumbuh sangat cepat dan melimpah di lingkungan sekitar kita, menjadikannya bahan baku yang sangat ramah lingkungan (sustainable).</p>
+                    
+                    <h2>Keunggulan Produk:</h2>
+                    <ul>
+                        <li>100% Organik dan dapat diurai kembali oleh tanah (biodegradable).</li>
+                        <li>Dapat dicuci dan digunakan berulang kali (reusable).</li>
+                        <li>Ikut serta mendukung pengurangan sampah plastik sekali pakai.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Kelompok 19 - Semua Hak Dilindungi. Dibuat dengan &hearts; untuk Bumi.</p>
+    </footer>
+
+    <script>
+        function switchPage(pageId) {
+            // 1. Sembunyikan semua halaman terlebih dahulu
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // 2. Matikan status aktif di semua menu navigasi
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // 3. Tampilkan halaman yang dipilih
+            document.getElementById(pageId).classList.add('active');
+
+            // 4. Aktifkan menu navigasi yang dipilih
+            document.getElementById('nav-' + pageId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
